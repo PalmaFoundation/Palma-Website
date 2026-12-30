@@ -1,0 +1,16 @@
+{
+  "name": "Palma — Connecting Generations. Uniting Families.",
+  "short_name": "Palma",
+  "description": "Local-first, privacy-sovereign multi-generational family tree, offline oral history studio, and family gatherings platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100B0C",
+  "theme_color": "#E05263",
+  "icons": [
+    {
+      "src": "/brand/palma-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

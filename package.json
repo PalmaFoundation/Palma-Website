@@ -1,0 +1,40 @@
+{
+  "name": "palma-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Palma (പാൽമ) — Official Next.js 16.5.3 Showcase-Only Website for PalmaFoundation (Connecting Generations. Uniting Families.).",
+  "homepage": "https://palma.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PalmaFoundation/Palma-Website.git"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build --webpack",
+    "start": "NEXT_TELEMETRY_DISABLED=1 node .next/standalone/server.js",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "docker:build": "docker build -t palma-website:local ."
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.9.3"
+  }
+}

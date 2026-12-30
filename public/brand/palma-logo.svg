@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="Palma Courtyard Emblem">
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="#2B1419" stroke="#E05263" stroke-width="28" />
+  <path d="M512 152C582 256 610 338 512 436C414 338 442 256 512 152Z" fill="#D4A373" />
+  <path d="M212 544L512 368L812 544" stroke="#E05263" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M512 464V838M326 694C392 634 452 608 512 608C572 608 632 634 698 694M272 838H752" stroke="#F27A88" stroke-width="52" stroke-linecap="round" />
+</svg>
