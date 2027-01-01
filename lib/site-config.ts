@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 PalmaFoundation / Innvt contributors.
 
+const DEFAULT_SITE_URL = 'https://dev.palma.innvt.in';
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 function resolveSiteUrl(): string {
   if (!rawSiteUrl) {
-    return 'https://palma.app';
+    return DEFAULT_SITE_URL;
   }
   try {
     return new URL(rawSiteUrl).toString().replace(/\/$/, '');
   } catch {
-    return 'https://palma.app';
+    return DEFAULT_SITE_URL;
   }
 }
 

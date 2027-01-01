@@ -26,6 +26,8 @@ const headerTsx = read("components/SiteHeader.tsx");
 const previewTsx = read("components/ShowcasePreview.tsx");
 const footerTsx = read("components/SiteFooter.tsx");
 const siteConfigTs = read("lib/site-config.ts");
+const envExample = read(".env.production.example");
+const readmeMd = read("README.md");
 const showcaseContentTs = read("lib/showcase-content.ts");
 const logoSvg = read("public/brand/palma-logo.svg");
 const licenseTxt = read("LICENSE");
@@ -60,14 +62,29 @@ test("Step 12 Next.js 16.5.3 standalone stack, OWASP headers, and health route m
   assert.match(healthRoute, /service:\s*'palma-website'/);
   assert.match(healthRoute, /'Cache-Control':\s*'no-store'/);
 
-  // Multi-stage non-root node:22-alpine Dockerfile + .dockerignore
+  // Multi-stage non-root node:22-alpine Dockerfile + .dockerignore + BlueServer-Dev URL defaults
   assert.match(dockerfile, /FROM node:22-alpine AS base/);
+  assert.match(dockerfile, /RUN npm ci/);
+  assert.match(dockerfile, /ARG NEXT_PUBLIC_SITE_URL=https:\/\/dev\.palma\.innvt\.in/);
+  assert.match(dockerfile, /ENV PORT=3000/);
+  assert.match(dockerfile, /EXPOSE 3000/);
   assert.match(dockerfile, /--gid 1001 nodejs/);
   assert.match(dockerfile, /--uid 1001 nextjs/);
   assert.match(dockerfile, /USER nextjs/);
   assert.match(dockerfile, /HEALTHCHECK[\s\S]*http:\/\/127\.0\.0\.1:3000\/api\/health/);
   assert.match(dockerignore, /node_modules/);
   assert.match(dockerignore, /\.next/);
+
+  // Canonical Innvt subdomain policy: dev.palma.innvt.in -> palma.innvt.in (configurable via NEXT_PUBLIC_SITE_URL)
+  assert.equal(pkg.homepage, "https://palma.innvt.in");
+  assert.match(siteConfigTs, /https:\/\/dev\.palma\.innvt\.in/);
+  assert.match(siteConfigTs, /process\.env\.NEXT_PUBLIC_SITE_URL/);
+  assert.match(envExample, /NEXT_PUBLIC_SITE_URL=https:\/\/dev\.palma\.innvt\.in/);
+  assert.match(readmeMd, /https:\/\/dev\.palma\.innvt\.in/);
+  assert.match(readmeMd, /https:\/\/palma\.innvt\.in/);
+  for (const src of [siteConfigTs, dockerfile, envExample, readmeMd, JSON.stringify(pkg)]) {
+    assert.doesNotMatch(src, /https:\/\/(?:dev\.)?palma\.app\b/i);
+  }
 });
 
 test("Governance files enforce Apache-2.0, NSA CNSA 2.0 SECURITY.md, sanitized CODEOWNERS, and zero-leak guard", () => {

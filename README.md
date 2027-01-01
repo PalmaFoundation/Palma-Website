@@ -11,6 +11,11 @@ This website introduces Palma's local-first family tree, offline oral history st
 - **Theme:** Heritage Nilavilakku Maroon & Antique Teak Glassmorphism v3 with Dark (`#100B0C` / `#E05263` / `#F27A88` / `#D4A373`) and Light (`#FAF7F5` / `#9B1D34` / `#7E1428` / `#7A532E`) toggle.
 - **Accessibility:** WCAG 2.1 AA/AAA contrast pairs, Elder `1.35x` typography scale toggle, live RTL Urdu (`dir="rtl"`) showcase preview, skip-to-content link, keyboard focus rings, and `prefers-reduced-transparency` / `prefers-reduced-motion` fallbacks.
 
+## Canonical URLs & Environment Configuration
+
+- **Dev Preview (`BlueServer-Dev`):** `https://dev.palma.innvt.in` *(default `NEXT_PUBLIC_SITE_URL`, automatically emits `noindex, nofollow`)*
+- **Production (Permanent Innvt Product URL):** `https://palma.innvt.in` *(set `NEXT_PUBLIC_SITE_URL=https://palma.innvt.in` or a future custom domain at build/deploy time with zero code changes)*
+
 ## Development & Container Build
 
 ```bash
